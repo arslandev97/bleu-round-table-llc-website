@@ -1,0 +1,61 @@
+export const siteConfig = {
+  name: "Bleu Round Table LLC",
+  url: "https://bleuroundtable.com",
+  email: "info@bleuroundtable.com",
+  founder: "Ralph Faulkner",
+  address: "4566 East 104th St, Cleveland, OH 44125, USA",
+  phone: "(216) 123-4567", // Placeholder phone but formatted
+  description: "Bleu Round Table LLC offers professional virtual consulting, strategy sessions, roundtable discussions, coaching, and collaborative online business conversations.",
+  navLinks: [
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Services", href: "/services" },
+    { name: "Booking", href: "/booking" },
+    { name: "Events", href: "/events" },
+    { name: "Contact", href: "/contact" },
+  ],
+  services: [
+    {
+      id: "business-consulting",
+      title: "Business Consulting",
+      description: "Professional consultation for business discussions and strategic conversations.",
+      longDescription: "Our business consulting services provide you with the insights and strategies needed to navigate complex challenges and seize new opportunities. We focus on actionable solutions tailored to your unique business environment.",
+      icon: "Briefcase",
+    },
+    {
+      id: "virtual-strategy",
+      title: "Virtual Strategy Sessions",
+      description: "Structured online sessions for planning, alignment, and idea development.",
+      longDescription: "Collaborate with our experts in high-impact virtual sessions designed to align your team, refine your vision, and develop robust strategic roadmaps for sustainable growth.",
+      icon: "LayoutDashboard",
+    },
+    {
+      id: "roundtable-discussions",
+      title: "Roundtable Discussions",
+      description: "Collaborative discussions for professionals, teams, and communities.",
+      longDescription: "Join or host structured roundtable discussions where diverse perspectives meet. We facilitate meaningful dialogue that leads to breakthrough ideas and collective wisdom.",
+      icon: "Users",
+    },
+    {
+      id: "coaching-mentorship",
+      title: "Coaching & Mentorship",
+      description: "Guided virtual sessions focused on insight, development, and support.",
+      longDescription: "Personalized coaching and mentorship sessions designed to unlock your potential. Our approach is holistic, focusing on both professional excellence and personal growth.",
+      icon: "GraduationCap",
+    },
+    {
+      id: "team-collaboration",
+      title: "Team Collaboration Sessions",
+      description: "Facilitated online sessions for team engagement and communication.",
+      longDescription: "Strengthen your team's synergy with facilitated collaboration sessions. We help teams overcome communication barriers and build a culture of trust and shared purpose.",
+      icon: "MessageSquare",
+    },
+    {
+      id: "webinars-events",
+      title: "Webinars & Online Events",
+      description: "Virtual presentations, discussions, and educational sessions.",
+      longDescription: "Experience engaging webinars and events that deliver value. From workshops to large-scale presentations, we provide the platform for learning and professional development.",
+      icon: "MonitorPlay",
+    },
+  ],
+};
