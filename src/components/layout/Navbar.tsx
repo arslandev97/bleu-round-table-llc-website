@@ -6,29 +6,39 @@ import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/Button"
 import { Container } from "@/components/ui/Container"
+import { Logo } from "@/components/ui/Logo"
 import { siteConfig } from "@/data/siteConfig"
 import { cn } from "@/lib/utils"
 import { motion, AnimatePresence } from "framer-motion"
 
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false)
+  const [isScrolled, setIsScrolled] = React.useState(false)
   const pathname = usePathname()
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20)
+    }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   const toggleMenu = () => setIsOpen(!isOpen)
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-md">
-      <Container>
-        <div className="flex h-20 items-center justify-between">
+    <nav 
+      className={cn(
+        "fixed top-0 z-50 w-full transition-all duration-500",
+        isScrolled 
+          ? "bg-primary/90 backdrop-blur-md border-b border-white/10 h-20 shadow-lg" 
+          : "bg-transparent border-transparent h-24"
+      )}
+    >
+      <Container className="h-full">
+        <div className="flex h-full items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">B</span>
-            </div>
-            <span className="text-xl font-bold tracking-tight text-primary">
-              Bleu Round Table
-            </span>
-          </Link>
+          <Logo variant="light" />
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
@@ -40,13 +50,16 @@ export function Navbar() {
                   "text-sm font-medium transition-colors hover:text-accent",
                   pathname === link.href
                     ? "text-accent"
-                    : "text-primary/70"
+                    : "text-white/70"
                 )}
               >
                 {link.name}
               </Link>
             ))}
-            <Button asChild>
+            <Button asChild className={cn(
+              "transition-all duration-300",
+              !isScrolled && "bg-white text-primary hover:bg-white/90"
+            )}>
               <Link href="/booking">Book Now</Link>
             </Button>
           </div>
@@ -55,7 +68,7 @@ export function Navbar() {
           <div className="md:hidden">
             <button
               onClick={toggleMenu}
-              className="text-primary p-2 focus:outline-none"
+              className="text-white p-2 focus:outline-none"
               aria-label="Toggle menu"
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -71,7 +84,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t bg-white"
+            className="md:hidden border-t border-white/10 bg-primary"
           >
             <Container className="py-6 flex flex-col space-y-4">
               {siteConfig.navLinks.map((link) => (
@@ -83,7 +96,7 @@ export function Navbar() {
                     "text-lg font-medium transition-colors hover:text-accent",
                     pathname === link.href
                       ? "text-accent"
-                      : "text-primary/70"
+                      : "text-white/70"
                   )}
                 >
                   {link.name}

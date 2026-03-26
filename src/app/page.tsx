@@ -5,7 +5,7 @@ import { Intro } from "@/components/sections/Intro"
 import { ServicesOverview } from "@/components/sections/ServicesOverview"
 import { HowItWorks } from "@/components/sections/HowItWorks"
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs"
-import { Testimonials } from "@/components/sections/Testimonials"
+import { WhoWeSupport } from "@/components/sections/WhoWeSupport"
 import { FAQ } from "@/components/sections/FAQ"
 import { CTABanner } from "@/components/sections/CTABanner"
 
@@ -19,7 +19,7 @@ export default function Home() {
         <ServicesOverview />
         <HowItWorks />
         <WhyChooseUs />
-        <Testimonials />
+        <WhoWeSupport />
         <FAQ />
         <CTABanner />
       </main>

@@ -5,8 +5,10 @@ import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { Container } from "@/components/ui/Container"
 import { Button } from "@/components/ui/Button"
+import { PageHeader } from "@/components/ui/PageHeader"
 import { siteConfig } from "@/data/siteConfig"
 import { Mail, MapPin, Globe, Send, CheckCircle2 } from "lucide-react"
+import Link from "next/link"
 
 export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = React.useState(false)
@@ -21,21 +23,11 @@ export default function ContactPage() {
     <>
       <Navbar />
       <main className="flex-1">
-        <section className="py-20 bg-slate-50 border-b">
-          <Container>
-            <div className="max-w-3xl">
-              <span className="text-accent font-semibold tracking-wider uppercase text-sm mb-4 block">
-                Get In Touch
-              </span>
-              <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-                Contact Us
-              </h1>
-              <p className="text-xl text-slate-600 leading-relaxed">
-                Have questions about our services or need a custom solution? Our team is here to help. Reach out to us through the form or using our contact details.
-              </p>
-            </div>
-          </Container>
-        </section>
+        <PageHeader
+          title="Contact Our Team"
+          subtitle="Get In Touch"
+          description="Have questions about our services or need a custom solution? Our team is here to help. Reach out to us through the form or using our contact details."
+        />
 
         <section className="py-24">
           <Container>
@@ -143,6 +135,19 @@ export default function ContactPage() {
                         <span>Send Message</span>
                         <Send size={18} className="ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                       </Button>
+
+                      {/* SMS Compliance Checkbox */}
+                      <div className="mt-6 p-5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start space-x-4">
+                        <input 
+                          required
+                          type="checkbox" 
+                          id="sms-consent"
+                          className="mt-1 w-5 h-5 rounded border-slate-300 text-accent focus:ring-accent accent-accent shrink-0 cursor-pointer"
+                        />
+                        <label htmlFor="sms-consent" className="text-[11px] md:text-xs text-slate-500 leading-relaxed cursor-pointer select-none">
+                          I agree to receive SMS text messages from {siteConfig.name} regarding my inquiry. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out. Reply HELP for more information. See our <Link href="/privacy-policy" className="text-accent underline font-medium hover:text-accent/80">Privacy Policy</Link>.
+                        </label>
+                      </div>
                     </form>
                   </div>
                 )}

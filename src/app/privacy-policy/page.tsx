@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { Container } from "@/components/ui/Container"
+import { PageHeader } from "@/components/ui/PageHeader"
 import { siteConfig } from "@/data/siteConfig"
 
 export default function PrivacyPolicyPage() {
@@ -9,74 +10,72 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 py-20">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl font-bold text-primary mb-4">Privacy Policy</h1>
-            <p className="text-slate-500 mb-12">Last Updated: {lastUpdated}</p>
+      <main className="flex-1">
+        <PageHeader
+          title="Privacy Policy"
+          subtitle="Legal & Compliance"
+          description={`Last Updated: ${lastUpdated}`}
+        />
+        <div className="py-20">
+          <Container>
+            <div className="max-w-4xl mx-auto">
+              <div className="prose prose-slate max-w-none space-y-8 text-slate-600 leading-relaxed">
+                <section>
+                  <h2 className="text-2xl font-bold text-primary mb-4">1. Introduction</h2>
+                  <p>
+                    Bleu Round Table LLC ("we," "us," or "our") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, and share information about you when you visit our website or use our virtual services.
+                  </p>
+                </section>
 
-            <div className="prose prose-slate max-w-none space-y-8 text-slate-600 leading-relaxed">
-              <section>
-                <h2 className="text-2xl font-bold text-primary mb-4">1. Introduction</h2>
-                <p>
-                  Bleu Round Table LLC ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website {siteConfig.url} or use our virtual services.
-                </p>
-              </section>
+                <section>
+                  <h2 className="text-2xl font-bold text-primary mb-4">2. Information We Collect</h2>
+                  <p>
+                    We may collect personal information directly from you, such as your name, email address, phone number, and postal address when you fill out a contact form, request a session, or communicate with us.
+                  </p>
+                </section>
 
-              <section>
-                <h2 className="text-2xl font-bold text-primary mb-4">2. Information We Collect</h2>
-                <p>
-                  We may collect information that identifies, relates to, describes, or could reasonably be linked, directly or indirectly, with a particular consumer or device ("personal information"). This includes:
-                </p>
-                <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li><strong>Contact Data:</strong> Name, email address, phone number, and mailing address.</li>
-                  <li><strong>Service Data:</strong> Information provided through our booking forms, including service preferences and session notes.</li>
-                  <li><strong>Technical Data:</strong> IP address, browser type, and usage data collected through cookies.</li>
-                </ul>
-              </section>
+                <section>
+                  <h2 className="text-2xl font-bold text-primary mb-4">3. How We Use Your Information</h2>
+                  <p>
+                    We use the information we collect to provide, maintain, and improve our services, communicate with you, process session requests, and comply with legal obligations.
+                  </p>
+                </section>
 
-              <section>
-                <h2 className="text-2xl font-bold text-primary mb-4">3. Use of Information</h2>
-                <p>
-                  We use the information we collect to:
-                </p>
-                <ul className="list-disc pl-6 space-y-2 mt-4">
-                  <li>Provide and maintain our virtual services.</li>
-                  <li>Process session requests and send confirmations.</li>
-                  <li>Respond to inquiries and provide customer support.</li>
-                  <li>Improve our website and service offerings.</li>
-                  <li>Communicate with you about upcoming events or webinars.</li>
-                </ul>
-              </section>
+                {/* CRITICAL ZOOM COMPLIANCE SECTION */}
+                <section className="p-8 rounded-[2.5rem] bg-slate-50 border border-slate-100 shadow-sm relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+                  <h2 className="text-2xl font-bold text-primary mb-4 relative z-10">4. Information Sharing and Disclosure</h2>
+                  <p className="mb-4 relative z-10">
+                    We do not share your personal information with third parties, except as described in this policy (e.g., with service providers who help us operate our business, or when required by law).
+                  </p>
+                  <p className="font-bold text-primary relative z-10">
+                    No mobile information will be shared with third parties/affiliates for marketing/promotional purposes. All other categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
+                  </p>
+                </section>
 
-              <section>
-                <h2 className="text-2xl font-bold text-primary mb-4">4. Data Protection</h2>
-                <p>
-                  We implement reasonable security measures to maintain the safety of your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
-                </p>
-              </section>
+                <section>
+                  <h2 className="text-2xl font-bold text-primary mb-4">5. Your Choices</h2>
+                  <p>
+                    You may opt out of receiving promotional communications from us by following the instructions in those communications or by contacting us directly. To opt out of SMS messages, please reply STOP to any message you receive from us.
+                  </p>
+                </section>
 
-              <section>
-                <h2 className="text-2xl font-bold text-primary mb-4">5. Third-Party Services</h2>
-                <p>
-                  We may use third-party service providers (such as virtual meeting platforms) to facilitate our services. These third parties have access to your personal information only to perform specific tasks on our behalf and are obligated not to disclose or use it for any other purpose.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-bold text-primary mb-4">6. Contact Information</h2>
-                <p>
-                  If you have any questions about this Privacy Policy, please contact us at:
-                </p>
-                <div className="mt-4 p-6 bg-slate-50 rounded-xl border border-slate-100">
-                  <p className="font-bold text-primary">{siteConfig.name}</p>
-                  <p>{siteConfig.address}</p>
-                  <p>Email: <a href={`mailto:${siteConfig.email}`} className="text-accent underline">{siteConfig.email}</a></p>
-                </div>
-              </section>
+                <section>
+                  <h2 className="text-2xl font-bold text-primary mb-4">6. Contact Us</h2>
+                  <p>
+                    If you have any questions about this Privacy Policy, please contact us at:
+                  </p>
+                  <address className="mt-4 not-italic p-8 bg-slate-50 rounded-[2rem] border border-slate-100 shadow-sm">
+                    <strong className="text-primary text-xl block mb-2">{siteConfig.name}</strong>
+                    <p className="text-slate-600 mb-2">{siteConfig.address}</p>
+                    <p className="text-slate-600 mb-2">Email: <a href={`mailto:${siteConfig.email}`} className="text-accent underline hover:text-accent/80 font-medium">{siteConfig.email}</a></p>
+                    <p className="text-slate-600">Phone: {siteConfig.phone}</p>
+                  </address>
+                </section>
+              </div>
             </div>
-          </div>
-        </Container>
+          </Container>
+        </div>
       </main>
       <Footer />
     </>

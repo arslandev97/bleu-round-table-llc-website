@@ -2,6 +2,7 @@ import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { Container } from "@/components/ui/Container"
 import { SectionHeader } from "@/components/ui/SectionHeader"
+import { PageHeader } from "@/components/ui/PageHeader"
 import { Button } from "@/components/ui/Button"
 import { siteConfig } from "@/data/siteConfig"
 import Link from "next/link"
@@ -30,22 +31,11 @@ export default function ServicesPage() {
     <>
       <Navbar />
       <main className="flex-1">
-        {/* Page Header */}
-        <section className="py-20 bg-primary text-white">
-          <Container>
-            <div className="max-w-3xl">
-              <span className="text-accent font-semibold tracking-wider uppercase text-sm mb-4 block">
-                Premium Solutions
-              </span>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Our Professional Virtual Services
-              </h1>
-              <p className="text-xl text-slate-300 leading-relaxed">
-                Comprehensive virtual solutions designed to help you connect, strategize, and grow in a digital-first world.
-              </p>
-            </div>
-          </Container>
-        </section>
+        <PageHeader
+          title="Our Professional Virtual Services"
+          subtitle="Premium Solutions"
+          description="Comprehensive virtual solutions designed to help you connect, strategize, and grow in a digital-first world."
+        />
 
         {/* Detailed Services */}
         <section className="py-24">
@@ -83,27 +73,28 @@ export default function ServicesPage() {
                           <span className="text-slate-600">Comprehensive post-session documentation</span>
                         </li>
                       </ul>
-                      <Button size="lg" asChild>
-                        <Link href="/booking">Book This Service</Link>
+                      <Button size="lg" asChild className="rounded-2xl h-14 px-8 shadow-lg hover:shadow-xl transition-all">
+                        <Link href="/booking">{service.cta || "Request This Session"}</Link>
                       </Button>
                     </div>
                     <div className={`flex-1 ${index % 2 === 0 ? 'lg:order-2' : 'lg:order-1'}`}>
-                      <div className="aspect-[4/3] rounded-3xl bg-slate-100 relative overflow-hidden group shadow-2xl">
+                      <div className="aspect-[4/3] rounded-[3rem] bg-slate-100 relative overflow-hidden group shadow-2xl">
                          {service.image ? (
                            <Image
                              src={service.image}
                              alt={service.title}
                              fill
-                             className="object-cover group-hover:scale-105 transition-transform duration-700"
+                             className="object-cover group-hover:scale-110 transition-transform duration-1000"
                            />
                          ) : (
                            <div className="absolute inset-0 flex items-center justify-center">
                               <IconComponent size={120} className="text-slate-200" />
                            </div>
                          )}
-                         <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                         <div className="absolute top-6 right-6 px-4 py-2 rounded-full bg-white/90 backdrop-blur-sm shadow-sm opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
-                            <span className="text-xs font-bold text-primary tracking-widest uppercase">Professional</span>
+                         <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                         <div className="absolute bottom-8 left-8 right-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700">
+                            <span className="text-xs font-bold text-accent tracking-[0.2em] uppercase mb-2 block">Premium Environment</span>
+                            <h4 className="text-white font-bold text-xl leading-tight">Elite Virtual Facilitation</h4>
                          </div>
                       </div>
                     </div>

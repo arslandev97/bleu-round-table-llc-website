@@ -1,27 +1,20 @@
 import Link from "next/link"
 import { Container } from "@/components/ui/Container"
 import { siteConfig } from "@/data/siteConfig"
-import { Mail, MapPin, Globe } from "lucide-react"
+import { Logo } from "@/components/ui/Logo"
+import { Mail, MapPin, Phone, Globe, Shield } from "lucide-react"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-primary text-white pt-16 pb-8">
+    <footer className="bg-primary text-white pt-20 pb-10 border-t border-white/10">
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* Company Info */}
-          <div className="space-y-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">B</span>
-              </div>
-              <span className="text-xl font-bold tracking-tight">
-                Bleu Round Table
-              </span>
-            </div>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Bleu Round Table LLC provides structured virtual meetings and professional online engagements designed to help individuals and organizations grow.
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          <div className="lg:col-span-1">
+            <Logo className="mb-6" variant="light" />
+            <p className="text-slate-400 text-sm leading-relaxed mb-8">
+              {siteConfig.description}
             </p>
           </div>
 

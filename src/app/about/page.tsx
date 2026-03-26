@@ -2,117 +2,152 @@ import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { Container } from "@/components/ui/Container"
 import { SectionHeader } from "@/components/ui/SectionHeader"
+import { PageHeader } from "@/components/ui/PageHeader"
 import { siteConfig } from "@/data/siteConfig"
-import { Target, Eye, Users2, Award } from "lucide-react"
+import { Users2, ShieldCheck, Target, Zap, Award, CheckCircle2 } from "lucide-react"
 
 export default function AboutPage() {
   return (
     <>
       <Navbar />
       <main className="flex-1">
-        {/* Page Header */}
-        <section className="py-20 bg-slate-50 border-b">
-          <Container>
-            <div className="max-w-3xl">
-              <span className="text-accent font-semibold tracking-wider uppercase text-sm mb-4 block">
-                Our Story
-              </span>
-              <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-                About Bleu Round Table LLC
-              </h1>
-              <p className="text-xl text-slate-600 leading-relaxed">
-                Bleu Round Table LLC exists to provide professional virtual engagement spaces where ideas, strategy, leadership, collaboration, and growth conversations can happen effectively.
-              </p>
-            </div>
-          </Container>
-        </section>
+        {/* Hero Section */}
+        <PageHeader
+          title="Authoritative Facilitation for High-Stakes Virtual Strategy"
+          subtitle="Our Firm"
+          description="Bleu Round Table LLC is more than a virtual meeting service. We are a dedicated professional hub providing the structural depth and elite facilitation required for meaningful business outcomes."
+        />
 
-        {/* Mission & Vision */}
-        <section className="py-24">
-          <Container>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              <div className="p-10 rounded-2xl bg-white border border-slate-100 shadow-sm">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6">
-                  <Target size={24} />
-                </div>
-                <h2 className="text-2xl font-bold text-primary mb-4">Our Mission</h2>
-                <p className="text-slate-600 leading-relaxed">
-                  To facilitate high-impact virtual collaborations that empower professionals and organizations to achieve their strategic objectives through structured dialogue and expert consulting.
-                </p>
-              </div>
-              <div className="p-10 rounded-2xl bg-white border border-slate-100 shadow-sm">
-                <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent mb-6">
-                  <Eye size={24} />
-                </div>
-                <h2 className="text-2xl font-bold text-primary mb-4">Our Vision</h2>
-                <p className="text-slate-600 leading-relaxed">
-                  To be the premier global destination for virtual roundtable discussions and strategic consulting, bridging the gap between physical distance and meaningful professional growth.
-                </p>
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        {/* Excellence Section */}
-        <section className="py-24 bg-primary text-white">
+        {/* Who We Serve Section */}
+        <section className="py-24 bg-white">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="order-2 lg:order-1">
+              <div>
                 <SectionHeader
-                  title="Professional Excellence"
-                  subtitle="Our Standards"
+                  title="Who We Serve"
+                  subtitle="Strategic Partnerships"
                   align="left"
-                  className="text-white mb-8"
+                  className="mb-8"
                 />
-                <h3 className="text-2xl font-bold mb-4">{siteConfig.name}</h3>
-                <p className="text-slate-300 leading-relaxed mb-6">
-                  Bleu Round Table LLC was established to address the growing need for high-quality, structured virtual engagement spaces. We bring years of collective expertise in business strategy and professional development to every session.
+                <p className="text-lg text-slate-600 mb-8">
+                  We partner with organizations and leaders who recognize that virtual collaboration 
+                  requires more than just a software connection—it requires elite facilitation and 
+                  professional structure.
                 </p>
-                <p className="text-slate-300 leading-relaxed">
-                  Our firm has become a trusted partner for organizations seeking to navigate the complexities of remote collaboration without sacrificing depth, detail, or professionalism.
-                </p>
-              </div>
-              <div className="order-1 lg:order-2">
-                <div className="aspect-square max-w-md mx-auto rounded-2xl bg-white/10 flex items-center justify-center relative overflow-hidden group">
-                   <Users2 size={120} className="text-accent/40 group-hover:scale-110 transition-transform duration-500" />
-                   <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
-                   <div className="absolute bottom-6 left-6">
-                      <p className="text-xl font-bold">{siteConfig.name}</p>
-                      <p className="text-accent text-sm">Professional Virtual Consulting</p>
-                   </div>
+                <div className="space-y-4">
+                  {[
+                    "Executive Leadership Teams seeking alignment",
+                    "Independent Consultants scaling their reach",
+                    "Distributed Organizations prioritizing culture",
+                    "Strategic Committees managing complex projects",
+                    "Professional Networks hosting curated roundtables"
+                  ].map((item) => (
+                    <div key={item} className="flex items-center space-x-3">
+                      <CheckCircle2 className="text-accent w-5 h-5 flex-shrink-0" />
+                      <span className="text-primary font-medium">{item}</span>
+                    </div>
+                  ))}
                 </div>
+              </div>
+              <div className="relative group">
+                <div className="aspect-square rounded-3xl bg-primary overflow-hidden shadow-2xl relative">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-accent/20 opacity-90" />
+                  <div className="absolute inset-0 flex items-center justify-center p-12 text-center">
+                    <div>
+                      <Target className="text-accent w-20 h-20 mx-auto mb-6" />
+                      <h3 className="text-2xl font-bold text-white mb-4">Outcome-Driven</h3>
+                      <p className="text-slate-300">We focus on the results of your strategic sessions, not just the technology used to host them.</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-2xl -z-10" />
               </div>
             </div>
           </Container>
         </section>
 
-        {/* Why the company exists */}
-        <section className="py-24">
+        {/* Our Approach Section */}
+        <section className="py-24 bg-slate-50">
           <Container>
-            <div className="max-w-4xl mx-auto text-center">
-              <SectionHeader
-                title="What Sets Us Apart"
-                subtitle="Our Why"
-                description="We believe that the future of business is virtual, but it must remain deeply human and highly professional."
-              />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-left">
-                <div className="flex space-x-4">
-                  <div className="shrink-0 w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent">
-                    <Award size={20} />
+            <SectionHeader
+              title="Our Strategic Approach"
+              subtitle="The Bleu Method"
+              description="Our process ensures that every virtual engagement is high-performance, structured, and results-oriented."
+              className="mb-16"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+              {[
+                {
+                  title: "Pre-Session Alignment",
+                  text: "We collaborate with stakeholders before the engagement to define clear objectives and expected outcomes.",
+                  icon: Zap
+                },
+                {
+                  title: "Elite Facilitation",
+                  text: "Our sessions are led with professional authority, ensuring focused dialogue and balanced participation.",
+                  icon: ShieldCheck
+                },
+                {
+                  title: "Tactical Synthesis",
+                  text: "We provide comprehensive post-session artifacts that synthesize insights into actionable tactical steps.",
+                  icon: Award
+                }
+              ].map((item) => (
+                <div key={item.title} className="space-y-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-primary">
+                    <item.icon size={28} />
                   </div>
-                  <div>
-                    <h4 className="font-bold text-primary mb-2">Integrity First</h4>
-                    <p className="text-slate-600 text-sm">We operate with transparency and hold ourselves to the highest ethical standards in every session.</p>
-                  </div>
+                  <h3 className="text-xl font-bold text-primary">{item.title}</h3>
+                  <p className="text-slate-600 leading-relaxed text-sm">{item.text}</p>
                 </div>
-                <div className="flex space-x-4">
-                  <div className="shrink-0 w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent">
-                    <Award size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-primary mb-2">Excellence in Facilitation</h4>
-                    <p className="text-slate-600 text-sm">Our sessions are not just meetings; they are expertly facilitated experiences designed for results.</p>
-                  </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* Why Bleu & Professional Standards */}
+        <section className="py-24 bg-primary text-white overflow-hidden relative">
+          {/* Background Decoration */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+          
+          <Container>
+            <div className="max-w-4xl mx-auto text-center space-y-12">
+              <div className="space-y-6">
+                <h2 className="text-4xl font-bold">Why Bleu Round Table?</h2>
+                <div className="w-20 h-1 bg-accent mx-auto" />
+                <p className="text-xl text-slate-300 leading-relaxed">
+                  In a world of generic virtual meetings, we provide the elite alternative. 
+                  Our standards are built on U.S. corporate excellence and a deep understanding of 
+                  professional strategic growth.
+                </p>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-left bg-white/5 p-12 rounded-3xl backdrop-blur-sm border border-white/10">
+                <div>
+                  <h4 className="font-bold text-accent uppercase tracking-widest text-xs mb-4">Professional Standards</h4>
+                  <ul className="space-y-4">
+                    <li className="flex items-start space-x-3">
+                      <CheckCircle2 className="text-accent w-5 h-5 mt-0.5 shrink-0" />
+                      <p className="text-sm">Confidentiality and non-disclosure as standard practice.</p>
+                    </li>
+                    <li className="flex items-start space-x-3">
+                      <CheckCircle2 className="text-accent w-5 h-5 mt-0.5 shrink-0" />
+                      <p className="text-sm">Centralized U.S. time-zone professional coordination.</p>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-bold text-accent uppercase tracking-widest text-xs mb-4">Business Integrity</h4>
+                  <ul className="space-y-4">
+                    <li className="flex items-start space-x-3">
+                      <CheckCircle2 className="text-accent w-5 h-5 mt-0.5 shrink-0" />
+                      <p className="text-sm">Verified professional business entity (LLC) based in Ohio.</p>
+                    </li>
+                    <li className="flex items-start space-x-3">
+                      <CheckCircle2 className="text-accent w-5 h-5 mt-0.5 shrink-0" />
+                      <p className="text-sm">Transparent session review and confirmation process.</p>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>

@@ -6,6 +6,7 @@ interface SectionHeaderProps {
   description?: string
   align?: "left" | "center"
   className?: string
+  dark?: boolean
 }
 
 export function SectionHeader({
@@ -14,6 +15,7 @@ export function SectionHeader({
   description,
   align = "center",
   className,
+  dark = false,
 }: SectionHeaderProps) {
   return (
     <div
@@ -24,15 +26,24 @@ export function SectionHeader({
       )}
     >
       {subtitle && (
-        <span className="text-accent font-semibold tracking-wider uppercase text-sm">
+        <span className={cn(
+          "font-semibold tracking-wider uppercase text-sm",
+          dark ? "text-accent" : "text-accent"
+        )}>
           {subtitle}
         </span>
       )}
-      <h2 className="text-3xl md:text-4xl font-bold text-primary tracking-tight">
+      <h2 className={cn(
+        "text-3xl md:text-5xl font-bold tracking-tight",
+        dark ? "text-white" : "text-primary"
+      )}>
         {title}
       </h2>
       {description && (
-        <p className="max-w-3xl text-lg text-slate-600 leading-relaxed">
+        <p className={cn(
+          "max-w-3xl text-lg leading-relaxed",
+          dark ? "text-slate-300" : "text-slate-600"
+        )}>
           {description}
         </p>
       )}
