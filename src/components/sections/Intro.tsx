@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container"
 import { SectionHeader } from "@/components/ui/SectionHeader"
 import { CheckCircle2 } from "lucide-react"
+import Image from "next/image"
 
 export function Intro() {
   const highlights = [
@@ -32,12 +33,19 @@ export function Intro() {
             </div>
           </div>
           <div className="relative">
-            <div className="aspect-video rounded-2xl bg-primary shadow-2xl overflow-hidden flex items-center justify-center group">
-              <div className="text-center p-8">
-                <p className="text-white text-2xl font-serif italic mb-4">"Strategy without collaboration is just a plan. With us, it becomes a reality."</p>
-                <p className="text-accent font-semibold tracking-wider">Bleu Round Table LLC</p>
+            <div className="aspect-video rounded-3xl bg-primary shadow-2xl overflow-hidden relative flex items-center justify-center group">
+              <Image 
+                src="/images/Business-Consulting.jpg"
+                alt="Professional Business Consulting"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-primary/60 backdrop-blur-[1px] group-hover:bg-primary/50 transition-colors duration-500" />
+              <div className="relative z-10 text-center p-8">
+                <p className="text-white text-xl md:text-2xl font-serif italic mb-4 drop-shadow-lg">"Strategy without collaboration is just a plan. With us, it becomes a reality."</p>
+                <div className="w-12 h-0.5 bg-accent mx-auto mb-4" />
+                <p className="text-white font-bold tracking-widest uppercase text-xs opacity-80">Bleu Round Table LLC</p>
               </div>
-              <div className="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors" />
             </div>
             {/* Soft decoration */}
             <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-2xl -z-10" />

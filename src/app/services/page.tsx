@@ -5,6 +5,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader"
 import { Button } from "@/components/ui/Button"
 import { siteConfig } from "@/data/siteConfig"
 import Link from "next/link"
+import Image from "next/image"
 import { 
   Briefcase, 
   LayoutDashboard, 
@@ -86,12 +87,25 @@ export default function ServicesPage() {
                         <Link href="/booking">Book This Service</Link>
                       </Button>
                     </div>
-                    <div className={`flex-1 w-full aspect-video rounded-3xl bg-slate-100 flex items-center justify-center p-12 overflow-hidden relative group ${!isEven ? 'lg:order-1' : ''}`}>
-                        <div className="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-colors" />
-                        <IconComponent size={120} className="text-primary/10 group-hover:scale-110 transition-transform duration-700" />
-                        <div className="absolute top-8 left-8 p-4 rounded-xl bg-white shadow-sm">
-                            <p className="text-xs font-bold text-accent tracking-widest uppercase">Premium Session</p>
-                        </div>
+                    <div className={`flex-1 ${index % 2 === 0 ? 'lg:order-2' : 'lg:order-1'}`}>
+                      <div className="aspect-[4/3] rounded-3xl bg-slate-100 relative overflow-hidden group shadow-2xl">
+                         {service.image ? (
+                           <Image
+                             src={service.image}
+                             alt={service.title}
+                             fill
+                             className="object-cover group-hover:scale-105 transition-transform duration-700"
+                           />
+                         ) : (
+                           <div className="absolute inset-0 flex items-center justify-center">
+                              <IconComponent size={120} className="text-slate-200" />
+                           </div>
+                         )}
+                         <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                         <div className="absolute top-6 right-6 px-4 py-2 rounded-full bg-white/90 backdrop-blur-sm shadow-sm opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
+                            <span className="text-xs font-bold text-primary tracking-widest uppercase">Professional</span>
+                         </div>
+                      </div>
                     </div>
                   </div>
                 )

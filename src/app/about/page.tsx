@@ -53,23 +53,23 @@ export default function AboutPage() {
           </Container>
         </section>
 
-        {/* Founder Section */}
+        {/* Excellence Section */}
         <section className="py-24 bg-primary text-white">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div className="order-2 lg:order-1">
                 <SectionHeader
-                  title="Leadership & Expertise"
-                  subtitle="Meet the Founder"
+                  title="Professional Excellence"
+                  subtitle="Our Standards"
                   align="left"
                   className="text-white mb-8"
                 />
-                <h3 className="text-2xl font-bold mb-4">{siteConfig.founder}</h3>
+                <h3 className="text-2xl font-bold mb-4">{siteConfig.name}</h3>
                 <p className="text-slate-300 leading-relaxed mb-6">
-                  With years of experience in business strategy and professional development, Ralph Faulkner founded Bleu Round Table LLC to address the growing need for high-quality, structured virtual engagement spaces.
+                  Bleu Round Table LLC was established to address the growing need for high-quality, structured virtual engagement spaces. We bring years of collective expertise in business strategy and professional development to every session.
                 </p>
                 <p className="text-slate-300 leading-relaxed">
-                  Under his leadership, the company has become a trusted partner for organizations seeking to navigate the complexities of remote collaboration without sacrificing depth or professionalism.
+                  Our firm has become a trusted partner for organizations seeking to navigate the complexities of remote collaboration without sacrificing depth, detail, or professionalism.
                 </p>
               </div>
               <div className="order-1 lg:order-2">
@@ -77,8 +77,8 @@ export default function AboutPage() {
                    <Users2 size={120} className="text-accent/40 group-hover:scale-110 transition-transform duration-500" />
                    <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
                    <div className="absolute bottom-6 left-6">
-                      <p className="text-xl font-bold">{siteConfig.founder}</p>
-                      <p className="text-accent text-sm">Founder & Lead Consultant</p>
+                      <p className="text-xl font-bold">{siteConfig.name}</p>
+                      <p className="text-accent text-sm">Professional Virtual Consulting</p>
                    </div>
                 </div>
               </div>

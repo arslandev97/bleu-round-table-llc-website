@@ -93,7 +93,7 @@ export default function ContactPage() {
                     </div>
                     <h2 className="text-3xl font-bold text-primary">Message Received</h2>
                     <p className="text-slate-600 leading-relaxed max-w-sm">
-                      Thank you for reaching out! Ralph or a member of the Bleu Round Table team will respond to your inquiry shortly.
+                      Thank you for reaching out! A member of the Bleu Round Table team will respond to your inquiry shortly.
                     </p>
                     <Button onClick={() => setIsSubmitted(false)} variant="outline">
                       Send Another Message

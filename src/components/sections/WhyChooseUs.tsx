@@ -45,9 +45,9 @@ export function WhyChooseUs() {
             />
             <div className="p-8 rounded-2xl bg-accent/5 border border-accent/10">
               <p className="text-primary italic font-medium leading-relaxed">
-                "Our mission is to create a professional environment where growth and strategy are the priority, regardless of physical location."
+                "Our collective mission is to create a professional environment where growth and strategy are the priority, regardless of physical location."
               </p>
-              <p className="mt-4 font-bold text-primary">— Ralph Faulkner, Founder</p>
+              <p className="mt-4 font-bold text-primary">— The Bleu Round Table Team</p>
             </div>
           </div>
           <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">

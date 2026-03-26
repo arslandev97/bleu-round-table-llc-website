@@ -23,7 +23,7 @@ export function CTABanner() {
               <Button size="lg" variant="accent" asChild className="w-full sm:w-auto">
                 <Link href="/booking">Book Now</Link>
               </Button>
-              <Button size="lg" variant="outline" asChild className="w-full sm:w-auto border-white text-white hover:bg-white hover:text-primary">
+              <Button size="lg" variant="outline" asChild className="w-full sm:w-auto border-white text-white bg-transparent hover:bg-white hover:text-primary transition-colors">
                 <a href={`mailto:${siteConfig.email}`}>Email Us</a>
               </Button>
             </div>
